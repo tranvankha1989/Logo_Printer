@@ -1,5 +1,5 @@
 // Dùng được khi mất mạng; có mạng thì luôn lấy bản mới nhất
-const C = 'printer-logo-3cc33efc', F = ['./', 'bantin.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const C = 'printer-logo-f46530be', F = ['./', 'bantin.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(F))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('printer-logo-') && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
